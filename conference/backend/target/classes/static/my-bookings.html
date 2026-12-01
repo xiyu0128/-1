@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的预订</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">会议室预订系统</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="rooms.html" class="nav-link">预订会议室</a>
+                <a href="my-bookings.html" class="nav-link active">我的预订</a>
+                <a href="admin-rooms.html" class="nav-link admin-only" style="display:none;">管理会议室</a>
+                <a href="admin-bookings.html" class="nav-link admin-only" style="display:none;">管理预订</a>
+                <a href="notifications.html" class="nav-link notification-link">
+                    通知
+                    <span class="badge" id="unreadBadge" style="display:none;">0</span>
+                </a>
+                <span class="nav-user" id="navUser"></span>
+                <a href="#" class="nav-link" id="logoutBtn">退出</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>我的预订</h1>
+            <p>查看和管理您的会议室预订记录</p>
+        </div>
+
+        <div class="tab-bar">
+            <button class="tab active" onclick="switchTab('all')">全部预订</button>
+            <button class="tab" onclick="switchTab('active')">进行中</button>
+            <button class="tab" onclick="switchTab('cancelled')">已取消</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table" id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>会议主题</th>
+                        <th>会议室</th>
+                        <th>位置</th>
+                        <th>开始时间</th>
+                        <th>结束时间</th>
+                        <th>参会人数</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTbody">
+                    <tr>
+                        <td colspan="8" class="empty-cell">暂无预订记录</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/bookings.js"></script>
+</body>
+</html>

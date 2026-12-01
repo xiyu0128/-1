@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会议室预订系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">会议室预订系统</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">首页</a>
+                <a href="rooms.html" class="nav-link">预订会议室</a>
+                <a href="my-bookings.html" class="nav-link">我的预订</a>
+                <a href="admin-rooms.html" class="nav-link admin-only" style="display:none;">管理会议室</a>
+                <a href="admin-bookings.html" class="nav-link admin-only" style="display:none;">管理预订</a>
+                <a href="notifications.html" class="nav-link notification-link">
+                    通知
+                    <span class="badge" id="unreadBadge" style="display:none;">0</span>
+                </a>
+                <span class="nav-user" id="navUser"></span>
+                <a href="#" class="nav-link" id="logoutBtn">退出</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>控制台</h1>
+            <p id="welcomeMsg">欢迎回来</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-icon card-icon-rooms">🏢</div>
+                <div class="card-info">
+                    <h3 id="roomCount">0</h3>
+                    <p>可用会议室</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-icon card-icon-bookings">📅</div>
+                <div class="card-info">
+                    <h3 id="todayBookings">0</h3>
+                    <p>今日预订</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-icon card-icon-my">📋</div>
+                <div class="card-info">
+                    <h3 id="myBookings">0</h3>
+                    <p>我的预订</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-icon card-icon-notifications">🔔</div>
+                <div class="card-info">
+                    <h3 id="unreadCount">0</h3>
+                    <p>未读通知</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>今日会议</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table" id="todayTable">
+                    <thead>
+                        <tr>
+                            <th>会议主题</th>
+                            <th>会议室</th>
+                            <th>时间</th>
+                            <th>参会人数</th>
+                            <th>预订人</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" class="empty-cell">暂无今日会议</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
